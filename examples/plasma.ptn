@@ -1,0 +1,15 @@
+import time
+reactive var count = 0
+watch count {
+    print("Count: {count}")
+}
+async func work() {
+    repeat 3 {
+        await time.sleep(0.25)
+        count++
+    }
+    return count
+}
+var task = work()
+print("Running asynchronously")
+print("Finished: {await task}")
