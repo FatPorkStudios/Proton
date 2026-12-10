@@ -1,0 +1,75 @@
+=== test-alpha4.mjs
+13 Alpha 4 checks passed
+=== test-applications.mjs
+Calculator scenario passed
+Coin game scenario passed
+Notes persistence scenario passed
+=== test-beta1.mjs
+Photon Beta 1: 4 runtime scenarios passed
+=== test-consolidation.mjs
+13 consolidation tests passed
+=== test-equilibrium-release.mjs
+8 release safety checks passed
+=== test-equilibrium.mjs
+10 Equilibrium checks passed
+=== test-export-permissions.mjs
+5 exported permission selection checks passed
+=== test-final.mjs
+19 final tests passed
+=== test-fusion.mjs
+9 Fusion tests passed
+=== test-ion.mjs
+21 Ion tests passed
+=== test-isotope-next.mjs
+10 Isotope inheritance and null-safety checks passed
+=== test-isotope.mjs
+Isotope: 9 checks passed
+=== test-neutron-alpha2.mjs
+Neutron Alpha 2: 14 checks passed
+=== test-neutron-rc1.mjs
+RC1: remote registry integration passed (6 checks)
+=== test-neutron.mjs
+Neutron: 11 checks passed
+=== test-orbit.mjs
+9 Orbit tests passed
+=== test-packages.mjs
+Alpha 3 package, persistence, permission, path, peer and audit assertions passed
+=== test-photon-rc1.mjs
+Photon RC1: 3 scenarios passed
+=== test-photon.mjs
+8 Photon/Quark checks passed
+=== test-plasma.mjs
+15 Plasma tests passed
+=== test-pvm.mjs
+10 AST/PVM parity checks passed
+=== test-pvm2.mjs
+16 three-engine parity cases; compilation, cache, defer fallback and debugger checks passed
+=== test-quark-release.mjs
+5 RC1 regression checks passed
+=== test-quark.mjs
+10 Quark checks passed
+=== test-rc1.mjs
+11 RC1 tests passed
+=== test-relay.mjs
+Live local multiplayer relay scenario passed
+=== test-release-candidate.mjs
+RC3 portable paths, worker lifecycle and archive conflict checks passed
+=== test-runtime-beta1.mjs
+Beta 1: deadline and budget validation, timer cancellation, live telemetry, completed process cleanup, cooperative scheduling, history reaping passed
+=== test-systems.mjs
+11 systems scenarios passed
+=== test-ui-layout.mjs
+Nested layouts, scroll, events, reset identity, cycle rejection passed
+=== test-ui-lifecycle.mjs
+UI lifecycle: hide, reopen, preserve state, close, repeated calls and visibility passed
+=== test-ui-overlay.mjs
+Overlay integration passed
+=== test-ui-placement.mjs
+Placement and new controls passed
+=== test-viewport-reset.mjs
+Four reset API tests passed
+=== test-window-close.mjs
+3 window lifecycle tests passed
+=== test.mjs
+16 tests passed
+36/36 scripts passed

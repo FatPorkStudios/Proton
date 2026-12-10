@@ -1,0 +1,13 @@
+import ui
+var w = ui.Window("Proton Native", 460, 300)
+var layout = ui.Column()
+var label = ui.Label("Native Proton UI")
+var b = ui.Button("Close")
+b.onClick {
+    print("Native button callback passed")
+    w.close()
+}
+layout.add(label)
+layout.add(b)
+w.add(layout)
+w.show()

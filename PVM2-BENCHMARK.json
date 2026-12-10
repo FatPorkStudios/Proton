@@ -1,0 +1,26 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "method": "20 measured runs per engine, 10 warmups; rotating execution order; includes parsing and initialization",
+  "result": [
+    {
+      "name": "arithmetic loop",
+      "ast": 11.658,
+      "pvm1": 8.328,
+      "pvm": 5.448
+    },
+    {
+      "name": "sum",
+      "ast": 6.86,
+      "pvm1": 7.407,
+      "pvm": 4.496
+    },
+    {
+      "name": "fibonacci",
+      "ast": 6.591,
+      "pvm1": 5.564,
+      "pvm": 4.571
+    }
+  ]
+}

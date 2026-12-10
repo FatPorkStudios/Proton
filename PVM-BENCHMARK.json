@@ -1,0 +1,21 @@
+{
+  "node": "v22.16.0",
+  "method": "15 measured alternating in-process runs per mode after 5 warmups; includes parsing and runtime setup",
+  "result": [
+    {
+      "name": "arithmetic loop",
+      "astMs": 9.82988899999998,
+      "pvmMs": 7.122960000000035
+    },
+    {
+      "name": "sum",
+      "astMs": 5.78603899999996,
+      "pvmMs": 6.0567760000000135
+    },
+    {
+      "name": "fibonacci",
+      "astMs": 6.262917000000016,
+      "pvmMs": 6.250949000000219
+    }
+  ]
+}

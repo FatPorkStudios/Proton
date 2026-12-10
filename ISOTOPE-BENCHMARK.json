@@ -1,0 +1,18 @@
+{
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "method": "median of 5 runs after 3 warmups; Proton includes parse and runtime initialization; native JavaScript in-process, no I/O; tiny illustrative workloads only",
+  "results": [
+    {
+      "name": "sum",
+      "protonMs": 6.147691000000009,
+      "javascriptMs": 0.0062989999999985
+    },
+    {
+      "name": "fibonacci",
+      "protonMs": 8.091406000000006,
+      "javascriptMs": 0.008373000000005959
+    }
+  ]
+}

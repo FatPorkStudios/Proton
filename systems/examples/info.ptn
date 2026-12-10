@@ -1,0 +1,10 @@
+import system
+import fs
+import process
+
+var info = system.info()
+print("Platform:", info["platform"])
+print("CPU cores:", info["cpus"])
+print("Application:", process.self())
+fs.write("hello.txt", "Hello from Proton Systems")
+print(fs.read("hello.txt"))
