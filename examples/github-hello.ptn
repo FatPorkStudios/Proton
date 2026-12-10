@@ -1,0 +1,2 @@
+func square(x: int) -> int { return x * x }
+for i in 1..5 { print(square(i)) }
