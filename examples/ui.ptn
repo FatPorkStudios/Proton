@@ -1,0 +1,12 @@
+import ui
+var window = ui.Window("Counter", 400, 200)
+var count = 0
+var label = ui.Label("Count: 0")
+var button = ui.Button("Increase")
+button.onClick {
+    count++
+    label.text = "Count: {count}"
+}
+window.add(label)
+window.add(button)
+window.show()
