@@ -1,0 +1,7 @@
+import physics
+var world = physics.World(0, 500)
+var wall = world.rectangle(100, 0, 20, 200, true)
+var hit = world.raycast(0, 50, 200, 50)
+if hit != none {
+    print("Hit at {hit.x}, distance {hit.distance}")
+}
