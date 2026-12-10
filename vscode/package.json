@@ -1,0 +1,38 @@
+{
+  "name": "proton-quark",
+  "displayName": "Proton Quark",
+  "description": "Proton language support and developer tools",
+  "version": "0.6.0",
+  "publisher": "proton-local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:proton"
+  ],
+  "main": "./extension.cjs",
+  "contributes": {
+    "languages": [
+      {
+        "id": "proton",
+        "aliases": [
+          "Proton"
+        ],
+        "extensions": [
+          ".ptn"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "proton",
+        "scopeName": "source.proton",
+        "path": "./syntaxes/proton.tmLanguage.json"
+      }
+    ]
+  }
+}

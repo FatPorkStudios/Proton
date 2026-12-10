@@ -1,0 +1,21 @@
+name: Proton tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: node verify.mjs
+      - run: python build.py && node --check _check.mjs && node --check _worker-check.js
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth python3-tk
+      - run: PROTON_PYTHON=/usr/bin/python3 xvfb-run -a node native/run.mjs native/examples/hello.ptn --self-test

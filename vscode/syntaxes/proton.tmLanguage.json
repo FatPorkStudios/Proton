@@ -1,0 +1,52 @@
+{
+  "scopeName": "source.proton",
+  "name": "Proton",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.proton",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.proton",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted.double.proton",
+      "begin": "\"\"\"",
+      "end": "\"\"\""
+    },
+    {
+      "name": "string.quoted.double.proton",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.proton",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.proton",
+      "begin": "'",
+      "end": "'"
+    },
+    {
+      "name": "keyword.control.proton",
+      "match": "\\b(?:var|const|func|class|extends|init|self|public|private|override|if|elif|else|unless|for|in|while|repeat|as|loop|break|continue|return|throw|import|and|or|not|is|div|true|false|none|let|until|step|enum|match|case|default|guard|defer|try|catch|finally|test|struct|interface|implements|property|get|set|event|extend|type|raw|async|await|spawn|reactive|watch|requires|from|export)\\b"
+    },
+    {
+      "name": "storage.type.proton",
+      "match": "\\b(?:int|float|string|bool|list|map|any|number|void|byte|char)\\b"
+    },
+    {
+      "name": "support.function.proton",
+      "match": "\\b(?:print|input|len|min|max|abs|round|expect|Error|ValueError|DivisionError|TypeError)\\b"
+    },
+    {
+      "name": "constant.numeric.proton",
+      "match": "\\b\\d+(?:\\.\\d+)?\\b"
+    }
+  ]
+}

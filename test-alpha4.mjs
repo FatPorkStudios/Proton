@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {analyze,suggestions} from './quark.mjs';
+assert.ok(analyze('var x = missing').some(d=>d.message.includes('undefined')));
+assert.ok(analyze('let x = 1\nx = 2').some(d=>d.message.includes('immutable')));
+assert.ok(analyze('func f(a) => a\nf()').some(d=>d.message.includes('Argument count')));
+assert.ok(analyze('break').some(d=>d.message.includes('outside loop')));
+assert.deepEqual(analyze('var x = [n*n for n in 1..3]\nprint(x)'),[]);
+assert.ok(suggestions('var banana = 1','ban').includes('banana'));
+let messages=[];globalThis.self=globalThis;globalThis.postMessage=m=>{messages.push(m);if(m.type==='debug')queueMicrotask(()=>self.onmessage({data:{type:'reply',id:m.id,value:'continue'}}))};await import('./worker.mjs');await self.onmessage({data:{type:'run',source:'var x = 1\nx++\nprint(x)',debug:true,breakpoints:[3]}});assert.deepEqual(messages.filter(m=>m.type==='debug').map(m=>m.snapshot.line),[1,3]);assert.equal(messages.find(m=>m.type==='done').result.ok,true);assert.equal(messages.filter(m=>m.type==='debug')[1].snapshot.locals.x,'2');
+const server=spawn(process.execPath,['lsp.mjs']);let data=Buffer.alloc(0),received=[];server.stdout.on('data',chunk=>{data=Buffer.concat([data,chunk]);while(true){let i=data.indexOf('\r\n\r\n');if(i<0)return;let n=Number(data.subarray(0,i).toString().split(':')[1]);if(data.length<i+4+n)return;received.push(JSON.parse(data.subarray(i+4,i+4+n)));data=data.subarray(i+4+n)}});function send(m){let b=Buffer.from(JSON.stringify({jsonrpc:'2.0',...m}));server.stdin.write(`Content-Length: ${b.length}\r\n\r\n`);server.stdin.write(b)}let uri='file:///main.ptn';try{send({id:1,method:'initialize'});send({method:'textDocument/didOpen',params:{textDocument:{uri,text:'var banana = 1\nprint(banana)'}}});send({id:2,method:'textDocument/completion',params:{textDocument:{uri},position:{line:1,character:9}}});send({id:3,method:'textDocument/formatting',params:{textDocument:{uri}}});send({id:4,method:'shutdown'});let end=Date.now()+3000;while(!received.some(m=>m.id===4)&&Date.now()<end)await new Promise(r=>setTimeout(r,10));assert.ok(received.find(m=>m.id===1).result.capabilities.completionProvider);assert.deepEqual(received.find(m=>m.method==='textDocument/publishDiagnostics').params.diagnostics,[]);assert.ok(received.find(m=>m.id===2).result.some(x=>x.label==='banana'));assert.deepEqual(received.find(m=>m.id===3).result,[]);send({method:'exit'})}finally{server.kill()}
+console.log('13 Alpha 4 checks passed');

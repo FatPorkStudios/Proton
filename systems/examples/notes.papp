@@ -1,0 +1,1 @@
+{"manifest":{"id":"notes","name":"Notes","version":"0.1.0","entry":"main.ptn","permissions":["fs"],"sendTo":[],"receiveFrom":[]},"files":{"main.ptn":"import fs\nfs.write(\"note.txt\", \"Hello ProtOS\")\nprint(fs.read(\"note.txt\"))"}}

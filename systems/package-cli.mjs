@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';import {PackageSupervisor,validatePackage} from './packages.mjs';
+const [file,...flags]=process.argv.slice(2);if(!file){console.error('Usage: node systems/package-cli.mjs app.papp [--grant=fs] [--grant=system]');process.exit(1)}
+const p=validatePackage(JSON.parse(await fs.readFile(file,'utf8')));const s=new PackageSupervisor({root:'.proton-data'});s.on('output',(_,text)=>console.log(text));try{const id=s.launchPackage(p,{grants:flags.filter(x=>x.startsWith('--grant=')).map(x=>x.slice(8))});const r=await s.wait(id);if(!r.ok){console.error(r.error.message);process.exitCode=1}}finally{await s.close()}

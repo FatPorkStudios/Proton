@@ -1,0 +1,2 @@
+# Proton Quark for VS Code
+Experimental local extension for .ptn files. Syntax highlighting, diagnostics, completion and formatting. No marketplace publication. Install the supplied VSIX using Extensions > ... > Install from VSIX, or launch this directory with `code --extensionDevelopmentPath=/absolute/path/to/vscode`. The extension uses Quark tools directly; the separate SDK LSP remains available. Debugging is available in Proton's standalone editor and CLI, not VS Code.

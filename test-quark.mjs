@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {run,parse} from './proton.mjs';
+import {format,lint,diagnostics,profile,complete} from './quark.mjs';
+let source='var x = 0\nrepeat 3 {\nx++\n}\nprint(x)';
+let f=format(source);assert.match(f,/    x\+\+/);assert.deepEqual((await run(f)).output,['3']);
+assert.equal(diagnostics('var = 1')[0].severity,'error');assert.deepEqual(diagnostics(source),[]);
+assert.equal(lint('func f() {\nreturn 1\nprint(2)\n}')[0].severity,'warning');
+let r=await profile(source);assert.equal(r.profile.statements.find(x=>x.line===3).hits,3);
+let snapshots=[];r=await run(source,{onStatement:i=>snapshots.push(i)});assert.equal(r.ok,true);assert.equal(snapshots.find(x=>x.line===5).locals.x,'3');
+r=await run('func inner() {\nreturn 1 / 0\n}\nfunc outer() {\nreturn inner()\n}\nouter()');assert.equal(r.ok,false);assert.deepEqual(r.error.stack.map(x=>x.name),['inner','outer']);
+assert.ok(complete('var banana = 1').includes('banana'));
+assert.equal(format('var text = """a\n b"""'),'var text = """a\n b"""');
+console.log('10 Quark checks passed');
