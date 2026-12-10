@@ -1,0 +1,2 @@
+const {app,BrowserWindow}=require('electron');const path=require('node:path');
+app.whenReady().then(()=>{const w=new BrowserWindow({width:1000,height:700,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true}});w.webContents.setWindowOpenHandler(()=>({action:'deny'}));w.webContents.on('will-navigate',e=>e.preventDefault());w.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(false));w.loadFile(path.join(__dirname,'app.html'));});app.on('window-all-closed',()=>app.quit());
