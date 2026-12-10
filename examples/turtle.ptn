@@ -1,0 +1,10 @@
+import turtle
+turtle.start(640, 400)
+turtle.color("orange")
+repeat 36 {
+    repeat 4 {
+        turtle.forward(95)
+        turtle.turn(90)
+    }
+    turtle.turn(10)
+}
