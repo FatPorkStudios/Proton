@@ -1,0 +1,8 @@
+func sumSquares(limit: int) -> int {
+    var total = 0
+    for i in 1..limit {
+        total += i * i
+    }
+    return total
+}
+print(sumSquares(100))
