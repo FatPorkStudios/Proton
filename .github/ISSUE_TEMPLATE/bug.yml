@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible Proton problem
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Proton version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and minimal code
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
