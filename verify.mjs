@@ -1,0 +1,2 @@
+import {readdirSync} from 'node:fs';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+const cwd=fileURLToPath(new URL('.',import.meta.url));const tests=readdirSync(cwd).filter(x=>/^test.*\.mjs$/.test(x)).sort();let passed=0;for(const file of tests){console.log('=== '+file);let r=spawnSync(process.execPath,[file],{cwd,stdio:'inherit',timeout:30000});if(r.status!==0){console.error(r.error?.message||'Failed: '+file);process.exit(1)}passed++}console.log(`${passed}/${tests.length} scripts passed`);
