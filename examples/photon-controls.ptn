@@ -1,0 +1,11 @@
+import ui
+var w = ui.Window("Photon controls", 400, 300)
+var slider = ui.Slider(0, 100, 25)
+var menu = ui.Dropdown(["Red", "Green", "Blue"])
+var label = ui.Label("Adjust a control")
+slider.onChange(value) { label.text = "Value: {value}" }
+menu.onChange(value) { label.text = "Color: {value}" }
+w.add(label)
+w.add(slider)
+w.add(menu)
+w.show()
