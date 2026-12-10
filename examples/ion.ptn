@@ -1,0 +1,14 @@
+// Proton 0.2 Ion
+let values = [n * n for n in 1..10 if n % 2 == 0]
+print(values)
+func double(x) => x * 2
+print(5 |> double())
+enum State {
+    READY
+    DONE
+}
+var state = State.READY
+match state {
+    case State.READY { print("Ready!") }
+    default { print("Done!") }
+}
