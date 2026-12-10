@@ -1,0 +1,18 @@
+import game
+
+var world = game.World(480, 320, "Photon tiles and particles")
+var ground = world.tilemap([[1,1,1,1,1,1,1,1,1,1,1,1]], 40, {1:"#44556b"})
+ground.y = 280
+var player = world.sprite("", 220, 230, 30, 30, "#77aaff")
+world.update(dt) {
+    if game.key("a") { player.x -= 160*dt }
+    if game.key("d") { player.x += 160*dt }
+    player.x = clamp(player.x,0,450)
+    if game.pressed(" ") {
+        repeat 20 as i {
+            world.particle(player.x+15,player.y+15,(i-10)*15,-80,0.8,3,"gold")
+        }
+    }
+}
+world.draw(c) { c.text("A/D to move, Space for particles", 10, 24, "white", 16) }
+world.run()

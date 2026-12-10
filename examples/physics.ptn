@@ -1,0 +1,17 @@
+import graphics
+import physics
+var window = graphics.Window(640, 360, "Bouncing ball")
+var world = physics.World(0, 500)
+var ball = world.circle(100, 20, 18, false, 0.85)
+var floor = world.rectangle(0, 330, 640, 30, true)
+ball.vx = 70
+window.update(dt) {
+    world.step(dt)
+    if ball.x > 600 or ball.x < 0 { ball.vx *= -1 }
+}
+window.draw(canvas) {
+    canvas.clear("#202632")
+    canvas.rect(floor.x, floor.y, floor.width, floor.height, "gray")
+    canvas.circle(ball.x + ball.radius, ball.y + ball.radius, ball.radius, "orange")
+}
+window.run()

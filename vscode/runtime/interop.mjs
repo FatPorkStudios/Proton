@@ -1,0 +1,5 @@
+// Explicitly registered trusted host functions; only plain data crosses this boundary.
+export function installInterop(vm,native){
+ function convert(v,toHost,depth=0){if(depth>32)throw Error('Interop nesting limit');if(v===null||['string','boolean'].includes(typeof v)||typeof v==='number'&&Number.isFinite(v))return v;if(Array.isArray(v))return v.map(x=>convert(x,toHost,depth+1));if(toHost&&v instanceof Map){let o=Object.create(null);for(let [k,x] of v){if(typeof k!=='string')throw Error('Interop map keys must be strings');o[k]=convert(x,true,depth+1)}return o}if(!toHost&&v&&[Object.prototype,null].includes(Object.getPrototypeOf(v)))return new Map(Object.entries(v).map(([k,x])=>[k,convert(x,false,depth+1)]));throw Error('Unsupported interop value')}
+ vm.modules.set('js',new Map([['call',native(async a=>{vm.requirePermission('interop');let name=a[0],bindings=vm.opts.bindings||{};if(typeof name!=='string'||!Object.hasOwn(bindings,name)||typeof bindings[name]!=='function')throw Error('Unknown host binding');return convert(await bindings[name](...a.slice(1).map(x=>convert(x,true))),false)})]]));
+}

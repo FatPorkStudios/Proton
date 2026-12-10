@@ -1,0 +1,33 @@
+import ui
+var window = ui.Window("Calculator", 400, 300)
+var first = ui.TextField("")
+var second = ui.TextField("")
+var operation = ui.Dropdown(["Add", "Subtract", "Multiply", "Divide"])
+var result = ui.Label("Enter two numbers")
+var calculate = ui.Button("Calculate")
+var close = ui.Button("Close")
+calculate.onClick {
+    var a = float.tryParse(first.value)
+    var b = float.tryParse(second.value)
+    if a == none or b == none {
+        result.text = "Invalid number"
+    } elif operation.value == "Divide" and b == 0 {
+        result.text = "Cannot divide by zero"
+    } else {
+        var answer = match operation.value {
+            case "Add" => a + b
+            case "Subtract" => a - b
+            case "Multiply" => a * b
+            default => a / b
+        }
+        result.text = "Result: {answer}"
+    }
+}
+close.onClick { window.close() }
+window.add(first)
+window.add(second)
+window.add(operation)
+window.add(result)
+window.add(calculate)
+window.add(close)
+window.show()

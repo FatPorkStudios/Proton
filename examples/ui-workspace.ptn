@@ -1,0 +1,33 @@
+import ui
+var window = ui.Window("ProtOS Settings", 560, 420)
+var toolbar = ui.Row({"gap": 12})
+var body = ui.Row({"gap": 16, "flex": 1})
+var sidebar = ui.Column({"width": 140, "gap": 8})
+var content = ui.Scroll({"flex": 1, "height": 300, "padding": 12})
+var heading = ui.Label("System settings", {"fontSize": 24})
+var status = ui.Label("Ready")
+var exit = ui.Button("Close")
+exit.onClick { window.close() }
+toolbar.add(heading)
+toolbar.add(ui.Spacer())
+toolbar.add(exit)
+var pages = ui.List(["General", "Display", "Audio"])
+pages.onChange(value) { status.text = value }
+sidebar.add(pages)
+content.add(ui.Label("Preferences", {"fontSize": 20}))
+content.add(ui.Separator())
+var sound = ui.Checkbox("Enable sound", true)
+content.add(sound)
+content.add(ui.Label("Font size"))
+var size = ui.NumberField(16)
+size.onChange(value) { heading.style = {"fontSize": value} }
+content.add(size)
+content.add(ui.Label("Password input demo"))
+content.add(ui.Password("Password"))
+repeat 10 { content.add(ui.Label("Additional setting")) }
+body.add(sidebar)
+body.add(content)
+window.add(toolbar)
+window.add(body)
+window.add(status)
+window.show()

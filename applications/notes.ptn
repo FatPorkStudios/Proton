@@ -1,0 +1,18 @@
+requires storage
+import db
+var notes = db.open("notes").collection("entries")
+loop {
+    var command = input("add, list, quit: ")
+    match command {
+        case "add" {
+            var note = input("Note: ")
+            notes.insert({"text": note})
+            print("Saved")
+        }
+        case "list" {
+            for note in notes.find({}) { print(note["text"]) }
+        }
+        case "quit" { break }
+        default { print("Unknown command") }
+    }
+}

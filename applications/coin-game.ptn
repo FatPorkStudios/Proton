@@ -1,0 +1,27 @@
+import game
+var world = game.World(320, 240, "Coin Chase")
+var player = world.sprite("", 10, 100, 20, 20, "blue")
+var coin = world.sprite("", 50, 100, 15, 15, "gold")
+var score = 0
+world.update(dt) {
+    if game.key("d") { player.x += 200 * dt }
+    if game.key("a") { player.x -= 200 * dt }
+    if game.key("w") { player.y -= 200 * dt }
+    if game.key("s") { player.y += 200 * dt }
+    player.x = clamp(player.x, 0, 300)
+    player.y = clamp(player.y, 0, 220)
+    if coin.visible and player.touches(coin) {
+        score++
+        coin.x += 40
+        if score == 3 { coin.visible = false }
+    }
+    if game.key("escape") { world.close() }
+}
+world.draw(canvas) {
+    if score >= 3 {
+        canvas.text("You win! Escape to quit", 10, 20, "white", 16)
+    } else {
+        canvas.text("Coins: {score}/3", 10, 20, "white", 16)
+    }
+}
+world.run()

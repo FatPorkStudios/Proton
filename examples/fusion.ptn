@@ -1,0 +1,22 @@
+import game
+var world = game.World(640, 360, "Fusion playground")
+var player = world.sprite("", 50, 50, 30, 30, "#59a9ff")
+var coin = world.sprite("", 300, 160, 20, 20, "gold")
+var score = 0
+world.update(dt) {
+    if game.key("w") { player.y -= 180 * dt }
+    if game.key("s") { player.y += 180 * dt }
+    if game.key("a") { player.x -= 180 * dt }
+    if game.key("d") { player.x += 180 * dt }
+    player.x = clamp(player.x, 0, 610)
+    player.y = clamp(player.y, 0, 330)
+    if player.touches(coin) {
+        score++
+        coin.x = 20 + score * 73 % 580
+        coin.y = 40 + score * 57 % 290
+    }
+}
+world.draw(canvas) {
+    canvas.text("Score: {score} | WASD", 10, 22, "white", 16)
+}
+world.run()

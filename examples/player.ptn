@@ -1,0 +1,16 @@
+class Player {
+    var name: string
+    private var health = 100
+    init(name: string) {
+        self.name = name
+    }
+    func damage(amount: int) {
+        self.health = max(0, self.health - amount)
+    }
+    func describe() {
+        print("{self.name}: {self.health} HP")
+    }
+}
+var player = Player("Alex")
+player.damage(25)
+player.describe()
