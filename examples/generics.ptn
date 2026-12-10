@@ -1,0 +1,6 @@
+func identity<T>(value: T) -> T => value
+print(identity(42))
+print(identity("Hello Neutron"))
+var n: int64 = int64("9223372036854775806")
+n += int64(1)
+print(n)
