@@ -1,0 +1,3 @@
+# Proton 1.2.4 — Suspended viewports
+
+`hide()` suspends the UI event loop and retains its actual DOM nodes, controls and listeners in a detached document fragment. `show()` resumes the same viewport, without recreating it. `close()` disposes it permanently. `show()` blocks until hide or close; call it again after it returns. When a UI window is opened within a Fusion game callback, the active game viewport is temporarily suspended and restored when the UI hides or closes. Only one viewport is active at a time; this is not simultaneous multi-window support. Input queues are cleared on switches; browser focus may need to be restored manually. Hidden windows retain memory until closed or the program stops.
