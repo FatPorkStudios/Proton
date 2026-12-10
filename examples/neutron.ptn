@@ -1,0 +1,13 @@
+abstract class Animal {
+    abstract func speak() -> string
+}
+class Dog extends Animal {
+    func speak() -> string => "Woof!"
+}
+func greet(name = "Guest", times = 1) {
+    repeat times { print("Hello {name}") }
+}
+print(Dog().speak())
+greet(times: 2, name: "Alex")
+var large: bigint = bigint("9007199254740993")
+print(large + bigint(1))
